@@ -1,0 +1,3 @@
+# Methodology
+
+The pose model predicts four landmarks in a top-down bounding box. The permutation-invariant KL loss compares both complete tip assignments; the x and y assignment and visibility weights travel together. Cosine refers to the learning-rate schedule, not a cosine-distance loss. Mask R-CNN predicts instance masks, and a greedy one-to-one mask/pose association uses predicted geometry and mask confidence. Features describe endpoint distance, shaft and jaw coverage, ambiguity, opening and confidence; the entry point is an image boundary, not a physical trocar pivot. Risk models are grouped logistic regressions evaluated out of fold; sequence bootstrap resamples fixed out-of-fold predictions.

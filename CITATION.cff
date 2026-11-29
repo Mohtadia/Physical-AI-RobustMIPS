@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this research release and the original ROBUST-MIPS paper separately."
+title: "RobustMIPS-PhysicalAI: Surgical Instrument Perception and Reliability Analysis"
+type: software
+authors:
+  - given-names: Syeda Mohtadia Zahra
+    family-names: Naqvi
+version: "0.1.0"

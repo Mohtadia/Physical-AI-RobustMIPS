@@ -1,0 +1,7 @@
+# Lightweight CPU analysis versions from the recovered environment.
+# This is not a complete pose or segmentation framework lockfile.
+numpy==1.26.4
+scipy==1.15.3
+scikit-learn==1.7.2
+Pillow==12.3.0
+pytest==9.1.1

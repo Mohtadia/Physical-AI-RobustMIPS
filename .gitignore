@@ -1,0 +1,46 @@
+# Local data, generated configuration and private artifacts
+data/*
+!data/README.md
+checkpoints/*
+!checkpoints/README.md
+!checkpoints/checkpoint_manifest.json
+*.pth
+*.pt
+*.ckpt
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.avi
+*.pdf
+*.log
+.env
+.env.*
+*.pem
+*.key
+*.p12
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+work_dirs/
+local-configured/
+validation-output/
+
+# Local upstream benchmark source: redistribution rights unresolved
+/surgicaltool_bm/custom_src/evaluation/metric/swap_coco_metric.py
+
+
+# Task5 derived result artifacts pending redistribution review
+/results/baseline.json
+/results/cosine_pit.json
+/results/surgguard_aggregate.json
+
+# Resolved configurations with unverified upstream redistribution terms
+/surgicaltool_bm/configs/rtmpose_m_paper_600ep.py
+/surgicaltool_bm/experiments/pit_from_epoch1_600ep/pit_600ep.py
+/surgicaltool_bm/ablations/training/results/comparison/baseline_epoch305_test/baseline_epoch305_pairwise_test.py
+/surgicaltool_bm/ablations/training/results/cosine_seed21_20261022_000043/cosine.py
+/surgicaltool_bm/ablations/training/results/cosine_seed21_20261022_000043/cosine_pairwise_eval.py
+/surgicaltool_bm/ablations/surgguard/maskrcnn_r50_bs4/maskrcnn_r50_surg_v1.py

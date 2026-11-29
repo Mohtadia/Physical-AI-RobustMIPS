@@ -1,0 +1,3 @@
+# Limitations
+
+Risk evaluation uses Stage 1 for both mask-checkpoint selection and development; only matched predictions enter the risk model. Bootstrapping does not capture retraining or selection uncertainty. Annotation visibility value 1 is labeled occluded and included in error; value 0 is excluded. No clinical safety, depth, closed-loop control, generalization to patients, or independent test improvement is established. The presentation baseline AR and epoch-10 mask AP50 differ from the located saved logs; the README reports internally consistent saved values. Model, data and software redistribution rights and end-to-end reproducibility remain unresolved.

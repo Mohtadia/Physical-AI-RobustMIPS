@@ -1,0 +1,19 @@
+# Reproducibility
+
+This is an extraction candidate, not a tested end-to-end environment. The recovered `robustmips` environment uses Python 3.10.22, NumPy 1.26.4, SciPy 1.15.3, scikit-learn 1.7.2, Pillow 12.3.0, PyTorch 2.1.2+cu118, torchvision 0.16.2+cu118, MMCV 2.1.0, MMEngine 0.10.7, MMDetection 3.3.0, OpenCV 4.8.1, xtcocotools 1.14.3, and local MMPose 1.3.2. Upstream ROBUST-MIPS documentation names MMPose 1.3.0. Training logs independently record Python, PyTorch, torchvision, OpenCV and MMEngine versions; installed package versions may have changed since training. The local MMPose commit is `5408bc76f5b848cf925a0d1857899011d8c5b497`. Additional dependencies, detector boxes and generated annotations remain necessary.
+
+Historical absolute project paths in copied sources were changed to `/path/to/local-project`; an old user-home prefix was changed to `/path/to/local-home`. These are placeholders and do not configure themselves. The script `scripts/configure_paths.py` creates a separate local configured copy using user-supplied roots; inspect its outputs before running. The local project must preserve the historical directory structure expected by the original sources. A configured copy loaded baseline, cosine and Mask R-CNN configs in MMEngine; both architectures were constructed on CPU without pretrained weight initialization. Data loaders and end-to-end evaluation were not verified. All three checkpoints loaded on CPU without key or shape mismatches. A single-image check ran on CPU; one cosine raw response exceeded 1 and is not a probability. Set `ROBUSTMIPS_IMAGE` for the single-image fusion script. Keep configured copies private and untracked.
+
+Checkpoint hashes are in `checkpoints/checkpoint_manifest.json`; datasets and weights are not included. The risk ablation was rerun against the original local feature export and all 195 numeric threshold results matched exactly; 13 Phase0 and five synthetic geometry tests passed. No GPU inference or model training was performed. Stage 1 was used for model selection and risk development. Do not infer test-set generalization or patient independence.
+
+## Lightweight CPU checks
+
+Use an existing compatible Python 3.10 environment with the versions in `requirements.txt`; the versions are observed, not a complete lock. From the repository root run `python -m unittest discover -s Phase0/tests -v`. The risk command and its required local feature export are described in `evaluation.md`. Do not install packages into an existing environment without approval.
+
+## Full OpenMMLab execution
+
+Use a compatible isolated environment containing PyTorch, MMPose, MMDetection, MMEngine, MMCV and the custom modules. The local benchmark swap metric is excluded from Git because its software redistribution terms are unclear: obtain it from the original [benchmark repository](https://github.com/cai4cai/ROBUST_MIPS_toolpose) only when permitted and place it at `surgicaltool_bm/custom_src/evaluation/metric/swap_coco_metric.py`. Set `PYTHONPATH` to include `surgicaltool_bm/custom_src` and `surgicaltool_bm`, configure local data and checkpoint paths, and consult `training.md` and `evaluation.md`. The complete environment and end-to-end workflow are not validated.
+
+## Locally held configuration dependencies
+
+Six expanded configurations are excluded from Git pending confirmation of upstream redistribution terms. The baseline, PIT and cosine resolved configurations and the fully resolved Mask R-CNN batch-size-four configuration are therefore not part of a fresh checkout. The included inherited training configs reference a locally held PIT base; evaluation and training require separately obtaining or recreating authorized equivalents and validating them. Local checkpoint and result paths are also external. The earlier CPU validation used the locally held copies; it does not establish that a fresh checkout can run the same configuration.

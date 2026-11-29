@@ -1,0 +1,7 @@
+# Advisory only: no complete environment lock has been verified.
+name: surgical-perception
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip

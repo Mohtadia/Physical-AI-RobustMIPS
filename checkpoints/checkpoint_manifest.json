@@ -1,0 +1,41 @@
+[
+  {
+    "model": "RTMPose baseline",
+    "original_relative_path": "ROBUST_MIPS_BASELINE_FROZEN_20261021_004037/surgicaltool_bm/work_dirs/rtmpose_m_paper_baseline/best_coco_AP_epoch_305.pth",
+    "sha256": "34f3abe714949e63b4f3bdfbbf955b9d9caee61439ede1eaa12e565421df6526",
+    "size_bytes": 114215112,
+    "selected_epoch": 305,
+    "training_seed": "unverified",
+    "architecture": "CSPNeXt-m, RTMCC/SimCC",
+    "training_configuration": "surgicaltool_bm/configs/rtmpose_m_paper_600ep.py (exact correspondence not fully verified) [locally held; excluded from Git pending provenance review]",
+    "saved_pairwise_metrics": "results/baseline.json",
+    "placement": "Configure local paths to the original checkpoint."
+  },
+  {
+    "model": "Cosine PIT",
+    "original_relative_path": "ROBUST_MIPS_PIT_WORKSPACE_20261021_004037/surgicaltool_bm/ablations/training/results/cosine_seed21_20261022_000043/best_swap_coco_AP_epoch_540.pth",
+    "sha256": "9f5f03f087125cc824dff4b53fa3cba5b3e48b443aa2fbaa2e1238504043be46",
+    "size_bytes": 120850440,
+    "selected_epoch": 540,
+    "training_seed": 21,
+    "architecture": "RTMPose SimCC with permutation-invariant KL loss",
+    "training_configuration": "surgicaltool_bm/ablations/training/results/cosine_seed21_20261022_000043/cosine.py [locally held; excluded from Git pending provenance review]",
+    "saved_pairwise_metrics": "results/cosine_pit.json",
+    "placement": "Configure local paths to the original checkpoint."
+  },
+  {
+    "model": "Mask R-CNN",
+    "original_relative_path": "ROBUST_MIPS_PIT_WORKSPACE_20261021_004037/surgicaltool_bm/ablations/surgguard/maskrcnn_r50_bs4/best_coco_segm_mAP_epoch_10.pth",
+    "sha256": "1c6c456b1e572cf4e2bc1e5b84582dc44351c770fd08092111edc9caca8c55c2",
+    "size_bytes": 179031394,
+    "selected_epoch": 10,
+    "training_seed": 21,
+    "architecture": "ResNet-50/FPN Mask R-CNN",
+    "training_configuration": "surgicaltool_bm/ablations/surgguard/maskrcnn_r50_bs4/maskrcnn_r50_surg_v1.py [locally held; excluded from Git pending provenance review]",
+    "evaluation_metrics": {
+      "stage1_mask_mAP": 0.613,
+      "stage1_mask_AP50": 0.901
+    },
+    "placement": "Configure local paths to the original checkpoint."
+  }
+]

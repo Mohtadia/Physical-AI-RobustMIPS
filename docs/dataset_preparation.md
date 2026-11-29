@@ -1,0 +1,3 @@
+# Dataset preparation
+
+Use the dataset provider and local layout described in `data/README.md`. `Phase0/phase0.py` implements inventory, split and annotation audits; `surgicaltool_bm/experiments/surgguard/scripts/build_segmentation_coco.py` converts source instance masks to COCO. The historical converter and segmentation configurations use redacted paths that require configuration. QC selection is count-based and must not be equated with manual annotation verification. Preserve original splits; Stage 1 may share patients with training. No preparation command has been verified in the current environment.
