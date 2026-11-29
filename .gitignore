@@ -13,6 +13,7 @@ checkpoints/*
 *.mp4
 *.avi
 *.pdf
+!/Physical AI Mid Presentation.pdf
 *.log
 .env
 .env.*

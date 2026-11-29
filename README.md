@@ -29,9 +29,25 @@ For 720 matched Stage 1 predictions, five sequence-disjoint folds gave AUROC 0.6
 
 A real development case had predicted tip separation **1.50 px**, annotated separation **106.55 px**, and maximum labeled-keypoint error **112.44 px**. The reported mask IoU has not been independently verified. CARTS visibility-aware counterfactual recovery, abstention and active camera reobservation remain proposed; the midterm did not establish closed-loop robot control.
 
+## Research Presentation
+
+[Physical AI Mid Presentation (PDF)](Physical%20AI%20Mid%20Presentation.pdf). This presentation contains a student identifier and embedded laparoscopic examples; review privacy and image redistribution rights before publishing it.
+
+## Dataset Availability
+
+- [ROBUST-MIPS dataset](https://doi.org/10.7303/syn64023381)
+- [Original ROBUST-MIS dataset](https://doi.org/10.7303/syn18779624)
+- [Original Scientific Data publication](https://www.nature.com/articles/s41597-026-06938-5)
+- [Official benchmark repository](https://github.com/cai4cai/ROBUST_MIPS_toolpose)
+- [Annotation software](https://github.com/cai4cai/tool-pose-annotation-gui)
+
+The dataset authors state that ROBUST-MIPS is licensed under Creative Commons Attribution-NonCommercial-ShareAlike (CC BY-NC-SA): give appropriate credit, use it non-commercially, and share adaptations under the same terms. The paper does not specify a license version; check the provider's current access and license terms, including the original ROBUST-MIS requirements, before use or redistribution. Synapse access may require an account and acceptance of its conditions.
+
+Dataset image and annotation files are not redistributed as a dataset in this repository; obtain them from the official sources. The presentation PDF includes embedded surgical image examples, whose redistribution rights and privacy status require review before it is published.
+
 ## Reproduction status
 
-See [dataset preparation](docs/dataset_preparation.md), [training](docs/training.md), [evaluation](docs/evaluation.md), and [reproducibility](docs/reproducibility.md). On the recovered Python 3.10 environment, 13 Phase0 tests and five synthetic geometry checks passed; the SurgGuard rerun matched all 195 saved numeric threshold values exactly. Configurations loaded and all three local checkpoints loaded on CPU with no missing, unexpected or shape-mismatched keys. Single-image CPU inference completed for all three models and produced finite keypoints or masks. The raw SimCC peak response is not a calibrated probability and may exceed one: the cosine-PIT score-range assertion did not pass. This check does not reproduce full-dataset metrics. Copied configurations contain redacted path placeholders; configure them locally. Full dataset processing, model training and end-to-end evaluation have not been rerun. Original feature-level outputs and clinical images are excluded.
+See [dataset preparation](docs/dataset_preparation.md), [training](docs/training.md), [evaluation](docs/evaluation.md), and [reproducibility](docs/reproducibility.md). On the recovered Python 3.10 environment, 13 Phase0 tests and five synthetic geometry checks passed; the SurgGuard rerun matched all 195 saved numeric threshold values exactly. Configurations loaded and all three local checkpoints loaded on CPU with no missing, unexpected or shape-mismatched keys. Single-image CPU inference completed for all three models and produced finite keypoints or masks. The raw SimCC peak response is not a calibrated probability and may exceed one: the cosine-PIT score-range assertion did not pass. This check does not reproduce full-dataset metrics. Copied configurations contain redacted path placeholders; configure them locally. Full dataset processing, model training and end-to-end evaluation have not been rerun. Original feature-level outputs and standalone clinical image files are excluded; see the presentation note above for embedded examples.
 
 The original setup documented an 11 GB GPU; exact minimum hardware and a complete reproducible dependency lock remain unverified. The dataset's authors specify a non-commercial share-alike license; consult the [dataset paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC13133286/) and provider before redistribution. The original research code is shared with the author's authorization. See [third-party notices](THIRD_PARTY_NOTICES.md) for external dependencies and exclusions. No blanket software license is asserted.
 
